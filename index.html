@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美国天气影响地图</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div><h1 id="title">美国天气影响地图</h1><p id="asof"></p><p id="manual" hidden></p></div>
+  <div class="tools">
+    <form id="search"><input id="q" inputmode="numeric" maxlength="5" placeholder="输入 5 位邮编" aria-label="搜索邮编"><button id="go">查找</button></form>
+    <button id="refresh">刷新</button>
+    <label class="btn"><span id="imp">导入 Excel</span><input id="file" type="file" accept=".xlsx" hidden></label>
+    <button id="reset" hidden>移除导入数据</button>
+    <button id="lang" lang="en">English</button>
+  </div>
+</header>
+<p id="warn" role="alert" hidden></p>
+<p id="msg" role="status"></p>
+<main>
+  <nav id="tabs" aria-label="灾害图层"></nav>
+  <div class="col"><section class="mapbox">
+    <div class="bar"><button id="back" hidden>← 返回全美</button><strong id="where"></strong><button id="wh" aria-pressed="true"></button><span id="legend"></span></div>
+    <div class="stage"><svg id="map" viewBox="0 0 975 610" role="img" aria-label="美国天气影响地图">
+      <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" class="h0"/><path d="M-1,1 l2,-2 M0,6 l6,-6 M5,7 l2,-2" class="h1"/></pattern><g id="mpat"></g><pattern id="logo" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="assets/warehouse.png" width="1" height="1"/></pattern></defs>
+      <g id="view"><g id="states"></g><g id="zips"></g><g id="outline"></g><g id="dots"></g><g id="sites"></g></g>
+    </svg><div id="site" role="dialog" hidden></div><div id="cover" hidden></div></div>
+    <p class="hint" id="hint"></p>
+  </section>
+  <section id="audit" class="mapbox" hidden></section></div>
+  <aside id="side"></aside>
+</main>
+<div id="tip" hidden></div>
+<script src="data/states.js"></script>
+<script src="data/pr.js"></script>
+<script src="data/lookup.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/nws.js"></script>
+<script src="assets/warehouses.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

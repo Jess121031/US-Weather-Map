@@ -1,0 +1,18 @@
+# 旧版备份，含内部通报备注
+_backup/
+# 旧版内置通报数据，含内部备注，不再使用
+data/report.js
+# 导入的 Excel
+*.xlsx
+*.xls
+*.xlsm
+# 临时文件
+tests/.tmp/
+tmp/
+*.tmp
+*.log
+~$*
+Thumbs.db
+.DS_Store
+.vscode/
+.claude/settings.local.json
