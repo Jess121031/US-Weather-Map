@@ -406,6 +406,7 @@ function toReport(sheets, fileName) {
   return {bad, r: {date: m ? m.slice(1).join('-') : '', zips: Object.fromEntries(Object.entries(byState).map(([k, s]) => [k, [...s].join(' ')])),
     sources: (sheets['信息来源'] || []).slice(1).map(r => Array.from({length: 8}, (_, i) => r[i] || '')), rows: Object.values(groups).map(({z, ...g}) => ({...g, zips: z.join(' ')}))}};
 }
+$('impbox').hidden = location.protocol !== 'file:'; // 只在本机双击打开时显示导入，对外网址上隐藏
 $('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; say(L('正在读取…', 'Reading…'));
   try {
